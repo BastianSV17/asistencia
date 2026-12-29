@@ -1,0 +1,24 @@
+{
+  "name": "asistencia",
+  "version": "1.0.0",
+  "type": "module",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "start": "node scripts/start.js",
+    "dev": "node --watch src/server.js",
+    "start:windows": "npm start",
+    "start:linux": "npm start",
+    "db:init": "node src/db.js",
+    "db:backup": "node src/db.js backup",
+    "test": "node --test",
+    "check": "node --check src/server.js"
+  },
+  "dependencies": {
+    "bcryptjs": "2.4.3",
+    "better-sqlite3": "13.0.3",
+    "express": "4.21.2",
+    "mkcert": "3.2.0"
+  }
+}

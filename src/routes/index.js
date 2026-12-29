@@ -1,0 +1,10 @@
+import { Router } from 'express';
+import { auth, admin } from '../middlewares/auth.js';
+import * as a from '../controllers/authController.js';
+import * as t from '../controllers/attendanceController.js';
+import * as m from '../controllers/adminController.js';
+export const api = Router();
+api.post('/login', a.login).post('/login-device', a.deviceLogin);
+api.use(auth);
+api.post('/logout', a.logout).post('/device', a.bind).get('/me', t.me).post('/attend', t.attend);
+api.get('/admin/data', admin, m.data).post('/admin/:action', admin, m.action);
